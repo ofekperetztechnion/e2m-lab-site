@@ -17,11 +17,12 @@ Anything you can open in a text editor you can edit.
 | `css/style.css` | All styling. Colours and type are tokens in the `:root` block at the top. |
 | `fonts/` | Archivo variable font (SIL Open Font License, see `fonts/OFL.txt`), self-hosted so the site makes no third-party requests |
 | `img/` | Photos and figures. Most were extracted from the job-talk slides; replace with originals where you have them. |
-| `video/` | Short muted clips that loop in place of stills: the hero (array ignition) and the harvester triptych (model, wave tank, ocean) |
-| `js/site.js` | The only script: keeps clips paused for visitors who prefer reduced motion |
+| `video/` | Short muted clips that loop in place of stills: the hero (array ignition) and the harvester triptych (model, wave tank, ocean), plus the `*-full.mp4` versions that open in the dialog on click |
+| `js/site.js` | The only script: keeps clips paused for visitors who prefer reduced motion, and opens the full-length clips in the dialog at the bottom of `research.html` |
 | `papers/` | PDFs of the papers, one per publication (see `papers/README.txt` for the expected file names) |
 | `favicon.svg` | Browser-tab icon |
 | `.nojekyll` | Tells GitHub Pages to serve the files exactly as they are |
+| `tools/check_links.py` | Link checker to run before every push (see "Editing the site") |
 
 ## Preview locally
 
@@ -90,15 +91,18 @@ on your own domain.
 - **Colours and fonts** live in the `:root` block at the top of
   `css/style.css`. Headings are condensed with `font-stretch`; body text is
   normal width.
+- **Before pushing**, run `python tools/check_links.py` from the folder
+  root. It reports any relative link, image, video or anchor that does not
+  resolve. Every push to `main` goes live within about a minute.
 
 ## Adding a video clip
 
 Clips are muted, looping, and a few megabytes at most. To prepare one:
 
 ```bash
-# trim (-ss start, -t length), drop audio, 720p or smaller, web-friendly encode
-ffmpeg -i raw.mp4 -ss 00:00:02 -t 8 -an -vf "scale=-2:720" \
-       -c:v libx264 -crf 24 -preset slow -pix_fmt yuv420p -movflags +faststart video/clip.mp4
+# trim (-ss start, -t length), drop audio, 30 fps, 1280 px wide, web-friendly encode
+ffmpeg -i raw.mp4 -ss 00:00:02 -t 8 -an -vf "fps=30,scale=1280:-2:flags=lanczos" \
+       -c:v libx264 -crf 26 -preset slow -pix_fmt yuv420p -movflags +faststart video/clip.mp4
 # first frame as the poster image (shown before the clip loads, and instead of it under reduced motion)
 ffmpeg -i video/clip.mp4 -frames:v 1 -q:v 3 img/clip-poster.jpg
 ```
