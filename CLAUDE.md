@@ -11,6 +11,11 @@ custom-domain steps and the current TODO list.
 - `index.html`, `research.html`, `publications.html`, `people.html`,
   `join.html`, `404.html` — the pages. The header and footer are repeated
   verbatim in every file; a change to either must be made in all six.
+  `404.html` additionally carries a `<base href>` pointing at the site
+  root, because GitHub Pages serves it at whatever address was requested
+  and its relative paths would break one folder down. Its skip link
+  therefore reads `404.html#main`. Change the base when the site moves to
+  its own domain.
 - `css/style.css` — all styling. Colour and type tokens live in `:root` at
   the top. Headings are condensed with `font-stretch` (Archivo variable
   font, self-hosted in `fonts/`, SIL OFL). Body text is normal width.
@@ -92,7 +97,8 @@ are added. Exit status 0 means clean.
 - `join.html`: building and room number in the address; confirm the
   wording "Funded positions are available".
 - Once the custom domain is live, add absolute `og:image` URLs to each
-  page's `<head>`.
+  page's `<head>`, and change the `<base href>` in `404.html` to the new
+  root (`https://<domain>/`).
 - Possible next block: a second model → bench → field pipeline for the
   micro-combustion work (lumped model → single actuator → digging in sand)
   when those clips are available.

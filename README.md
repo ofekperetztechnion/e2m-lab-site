@@ -66,7 +66,9 @@ on your own domain.
    in case they change.
 3. Back in the repository, **Settings → Pages → Custom domain**: type the
    domain (e.g. `e2mlab.com`) and save. GitHub adds a file called `CNAME`
-   to the repository; leave it there.
+   to the repository; leave it there. Also change the `<base href>` near
+   the top of `404.html` to `https://<your-domain>/`, so the error page
+   keeps its stylesheet and links at the new address.
 4. Wait for the DNS check to turn green (minutes, occasionally a few
    hours), then tick **Enforce HTTPS**.
 5. Recommended: in your GitHub account settings, **Pages → Add a domain**
