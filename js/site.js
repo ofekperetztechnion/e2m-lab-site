@@ -13,7 +13,9 @@
 
   // 2. Full-length clips: clicking a loop, or its "watch the full clip" link,
   //    opens the full video with controls in a dialog. Without JavaScript the
-  //    links simply open the video file.
+  //    links simply open the video file. A loop that shows its own controls
+  //    (reduced motion, above) is left to them, so its play button plays the
+  //    loop in place; the link beside it still opens the full clip.
   var box = document.getElementById("lightbox");
   if (!box || typeof box.showModal !== "function") return;
   var player = box.querySelector("video");
@@ -32,6 +34,7 @@
 
   document.querySelectorAll("[data-full]").forEach(function (el) {
     el.addEventListener("click", function (e) {
+      if (el.tagName === "VIDEO" && el.controls) return;
       e.preventDefault();
       open(el.getAttribute("data-full"));
     });
