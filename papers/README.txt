@@ -13,7 +13,6 @@ In place:
 
 Still needed (drop them in with these names):
   2022-physical-review-applied-flows-in-straws.pdf
-  2026-ichthyology-herpetology-fin-rays.pdf   (once the paper is published)
 
 If a PDF is not going to be added, remove its "PDF" link from
 publications.html so visitors do not hit a dead link.

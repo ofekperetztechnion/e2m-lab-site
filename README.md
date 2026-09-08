@@ -129,16 +129,13 @@ be larger; they open in the dialog at the bottom of `research.html`.
 
 - [ ] If a higher-resolution export of the array-ignition clip exists, swap it
       in for `video/array-ignition.mp4` (the current one is 512 × 256 px).
-- [ ] Two PDFs are still missing from `papers/`: the *Physical Review Applied*
-      paper and the *Ichthyology and Herpetology* paper (once published). Add
-      them with the file names listed in `papers/README.txt`, or remove those
-      two "PDF" links from `publications.html`. For papers that are not open access, the accepted-manuscript
-      version is the one publishers generally allow on a lab site.
+- [ ] One PDF is still missing from `papers/`: the *Physical Review Applied*
+      paper. Add it with the file name listed in `papers/README.txt`, or
+      remove its "PDF" link from `publications.html`. For papers that are
+      not open access, the accepted-manuscript version is the one publishers
+      generally allow on a lab site.
 - [ ] Add a portrait: save it as `img/ofek-peretz.jpg` and swap it into
       `people.html` (see the comment in the file).
-- [ ] When the *Ichthyology and Herpetology* paper is published, add its
-      DOI link in `publications.html` (every other paper already links to
-      its publisher page).
 - [ ] Add the building and room number to the address in `join.html`.
 - [ ] Check the funding sentence in `join.html` ("Funded positions are
       available") against what you can actually offer.

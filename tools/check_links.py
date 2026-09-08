@@ -22,7 +22,6 @@ from urllib.parse import unquote, urlsplit
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 KNOWN_MISSING = {
     "papers/2022-physical-review-applied-flows-in-straws.pdf",
-    "papers/2026-ichthyology-herpetology-fin-rays.pdf",
 }
 URL_ATTRS = ("href", "src", "poster", "data-full")
 SKIP_SCHEMES = ("http:", "https:", "mailto:", "tel:", "javascript:", "data:", "//")

@@ -91,8 +91,9 @@ are added. Exit status 0 means clean.
 ## Open items
 
 - `papers/`: still missing the Physical Review Applied PDF (2022, "Flows
-  in straws") and the Ichthyology and Herpetology PDF (accepted, not yet
-  published). Either add them or remove those two `PDF` links.
+  in straws"). Either add it or remove that `PDF` link. (The Ichthyology
+  and Herpetology entry was removed from `publications.html` on
+  2026-09-08 at Ofek's request.)
 - `people.html`: portrait photo not yet added (placeholder figure).
 - `join.html`: building and room number in the address; confirm the
   wording "Funded positions are available".
