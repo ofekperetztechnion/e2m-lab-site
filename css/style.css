@@ -436,7 +436,7 @@ p:last-child { margin-bottom: 0; }
 .stage:not(:last-child)::after {
   content: "";
   position: absolute;
-  left: 8px;
+  left: 9px; /* 10 px box rotated 45deg: its centre, and so the arrow tip, sits at 14 px, on the rail line and marker centre */
   bottom: 6px;
   width: 10px;
   height: 10px;
@@ -720,7 +720,7 @@ p:last-child { margin-bottom: 0; }
   .stage-media { grid-column: 2; margin-top: 14px; }
   .stage-num { width: 24px; height: 24px; line-height: 24px; font-size: 13px; }
   .stage:not(:last-child)::before { left: 11px; top: 24px; }
-  .stage:not(:last-child)::after { left: 6px; }
+  .stage:not(:last-child)::after { left: 7px; } /* centre at 12 px, on the 24 px marker */
   .methods { grid-template-columns: 1fr; }
   .callout { grid-template-columns: 1fr; padding: 28px; }
   .site-footer .wrap { grid-template-columns: 1fr; }
