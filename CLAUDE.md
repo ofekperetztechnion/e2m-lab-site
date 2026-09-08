@@ -75,9 +75,13 @@ with `<time datetime="YYYY-MM">`.
 **Add a person.** Copy the `<article class="person">` block in
 `people.html`; portrait goes in `img/`.
 
-**Check links** before pushing: every `href`/`src`/`poster`/`data-full`
-that is relative must exist; anchors must match an `id`. A quick Python
-script over the HTML files does it.
+**Check links** before pushing: `python tools/check_links.py` (from the
+folder root). Every relative `href`/`src`/`poster`/`data-full` and CSS
+`url()` must exist with the exact letter case (GitHub Pages is
+case-sensitive, Windows is not), and every anchor must match an `id`. The
+two PDFs known to be missing are listed in `KNOWN_MISSING` inside the
+script and come out as warnings; remove them from that list once the files
+are added. Exit status 0 means clean.
 
 ## Open items
 
