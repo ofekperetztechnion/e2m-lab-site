@@ -1,0 +1,320 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Research | Energy-to-Motion Lab</title>
+<meta name="description" content="Propulsion and actuation mechanisms, the energy cycle in small autonomous systems, and modular energy-propulsion cells: the three research themes of the E2M Lab at the Technion.">
+<meta property="og:title" content="Research | Energy-to-Motion Lab">
+<meta property="og:description" content="Propulsion and actuation mechanisms, the energy cycle in small autonomous systems, and modular energy-propulsion cells: the three research themes of the E2M Lab at the Technion.">
+<meta property="og:type" content="website">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="preload" href="fonts/archivo-var.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="index.html">
+      <span class="brand-mark">E2M</span>
+      <span class="brand-name">Energy-to-Motion Lab<br>Technion</span>
+    </a>
+    <nav class="site-nav" aria-label="Main">
+      <a href="index.html">Home</a>
+      <a href="research.html" aria-current="page">Research</a>
+      <a href="publications.html">Publications</a>
+      <a href="people.html">People</a>
+      <a href="join.html">Join</a>
+    </nav>
+  </div>
+</header>
+<main id="main">
+<div class="wrap">
+
+  <h1 class="page-title">Research</h1>
+  <p class="page-intro">Autonomy at small scale is, first of all, an energy problem. As a machine shrinks, its surface area falls with L² while its mass, and its room for fuel or batteries, fall with L³. Heat loss, friction, and surface forces grow in relative terms; gears, seals, and valves stop scaling; and every conversion between energy domains takes its cut.</p>
+  <p class="page-intro">So we study the whole pathway at once, from harvesting or storage, through release, to the interaction between the actuator and the medium it moves through. The method is the same across projects: reduce the governing physics to a tractable model, build the thing, and test it in water, soil, or air.</p>
+
+  <nav class="subnav" aria-label="Research themes">
+    <a href="#propulsion">Propulsion and actuation</a>
+    <a href="#energy">The energy cycle</a>
+    <a href="#modular">Modular energy-propulsion cells</a>
+    <a href="#methods">Methods and facilities</a>
+  </nav>
+
+  <!-- ============================================================ -->
+  <section class="theme-section" id="propulsion">
+    <h2>Propulsion and actuation mechanisms</h2>
+    <p class="theme-intro">Net force in a chosen direction comes from a precise interaction between actuator and medium. In water, slow reciprocal motion produces no thrust at all; in soil, propulsion needs either peristaltic displacement or short, sharp pulses that fracture and compact the grains. We build actuators around these constraints rather than around a motor.</p>
+
+    <article class="topic">
+      <div class="topic-text">
+        <h3>Compliant micro-combustion</h3>
+        <p>Combustion releases energy in under a millisecond, with roughly a hundred times the energy density of a lithium-ion battery and up to ten thousand times its power density. Engines have never scaled down because their pistons, crankshafts, and valves do not. Our actuators drop all of them: a 3D-printed elastomer chamber capped by an elastic membrane, a pair of high-voltage electrodes, a porous-metal flame arrestor, and a continuous methane–oxygen feed. Each cycle is fuel intake, spark, power stroke, and venting through the same port.</p>
+        <p>A lumped-capacitance energy balance on the chamber, coupled to the membrane's elastic response and the gas composition, predicts pressure, temperature, and volume through the stroke. The same model tells us which knobs matter: the fuel–oxygen ratio sets the reaction rate, the exhaust diameter sets peak pressure, and the firing frequency, anywhere from single shots to 100 Hz, sets average power.</p>
+        <p class="facts-title">Results so far</p>
+        <ul class="facts">
+          <li><b>19 chambers in 4 independently fired clusters</b>, in a 40 mm array</li>
+          <li><b>About 100 N</b> blocked force per firing; chamber pressures above 20 psi</li>
+          <li><b>Under 1 ms</b> from spark to full stroke, imaged at 12,000–15,000 frames per second</li>
+        </ul>
+      </div>
+      <div class="topic-media">
+        <div class="media-grid">
+          <figure class="span">
+            <img src="img/combustion-principle.png" alt="Four-panel schematic of a compliant combustion actuator: fuel intake, ignition by spark, power stroke inflating the elastic membrane, and venting through the exhaust port">
+            <figcaption>One cycle of a compliant combustion actuator. The only moving part is the membrane.</figcaption>
+          </figure>
+          <figure>
+            <img src="img/combustion-actuator.jpg" alt="A single 3D-printed combustion actuator, about a centimetre across, held between two fingers, with electrodes on either side">
+            <figcaption>A single printed chamber with its electrodes and flame arrestor.</figcaption>
+          </figure>
+          <figure>
+            <img src="img/combustion-array.jpg" alt="Top view of a black 40 mm disc with nineteen combustion chambers arranged in four colour-coded clusters">
+            <figcaption>The 19-chamber array. Each cluster fires on its own signal.</figcaption>
+          </figure>
+        </div>
+      </div>
+    </article>
+
+    <article class="topic flip">
+      <div class="topic-text">
+        <h3>Underground locomotion</h3>
+        <p>Most utility cables are 20 to 60 mm in diameter, and laying them still means trenching. A digging head small enough to follow that cable needs high impulse in a compact body, which is exactly what pulsed combustion provides. Our combustion digging module, a cluster of chambers behind a conical tip, advanced through sand at about 1.5 metres per hour, and we are now testing other soil types and working toward steering the head by patterning which clusters fire.</p>
+        <p>This work grew out of an ARPA-E project on combustion-powered tip fracturing and undulatory locomotion, and continues in the lab.</p>
+        <p class="facts-title">Results so far</p>
+        <ul class="facts">
+          <li><b>1.5 m per hour</b> (5 ft/h) through sand in a laboratory test bed</li>
+          <li><b>0–100 Hz</b> firing range at more than 20 psi per pulse</li>
+        </ul>
+      </div>
+      <div class="topic-media">
+        <div class="media-grid">
+          <figure class="span">
+            <img src="img/sand-bed.jpg" alt="A long laboratory sand bed with a transparent polycarbonate tube entering from the right, carrying fuel lines and high-voltage wires to a digging head">
+            <figcaption>The sand bed. Fuel, oxygen, exhaust, and ignition lines run through a polycarbonate tube to the head.</figcaption>
+          </figure>
+          <figure>
+            <img src="img/digging-module.jpg" alt="Close-up of the combustion digging module held in a hand, with red fuel lines, yellow exhaust lines, and a printed head">
+            <figcaption>The digging module: fuel in, exhaust out, spark from the side.</figcaption>
+          </figure>
+        </div>
+      </div>
+    </article>
+
+    <article class="topic">
+      <div class="topic-text">
+        <h3>Direct wave-to-motion swimming</h3>
+        <p>Ocean waves oscillate at a few tenths of a hertz; a fish tail beats at several. Rather than fight that mismatch with turbines, batteries, and pumps, we chose the one swimming mode that works at wave frequency: anguilliform, the eel's. A single oscillating pressure input, the same pulse a wave-driven pump produces, drives a chain of antagonistic vacuum actuators along a pre-curved body.</p>
+        <p>Eels also delay each body segment relative to the one before it, and a single inlet cannot. We recovered that delay hydraulically, with swappable orifice gates between segments whose viscous resistance staggers the pressure along the body. Choosing the gate diameters tunes the phase lag and, with it, the thrust.</p>
+        <p class="facts-title">Results so far</p>
+        <ul class="facts">
+          <li><b>About 20 mN to about 80 mN</b> average thrust, by tuning three gate diameters</li>
+          <li>A single pressure input and passive gates: no valves, no onboard electronics</li>
+        </ul>
+      </div>
+      <div class="topic-media">
+        <div class="media-grid">
+          <figure class="span">
+            <img src="img/swimmer-schematic.png" alt="Schematic of the segmented soft swimmer: alternating orange and blue vacuum actuators along a pre-curved spine ending in a tail fin">
+            <figcaption>Antagonistic angular-vacuum actuators on a pre-curved spine. The gates sit at the joints between segments.</figcaption>
+          </figure>
+          <figure>
+            <img src="img/swimmer-tank.jpg" alt="The soft swimmer undulating in a water tank, seen from the side, with tracking markers on three segments">
+            <figcaption>Tethered thrust tests in the tank.</figcaption>
+          </figure>
+          <figure>
+            <img src="img/swimmer-top.jpg" alt="The soft swimmer seen from above in a tank, with green tracking markers along its body">
+            <figcaption>Top view during a run.</figcaption>
+          </figure>
+        </div>
+      </div>
+    </article>
+  </section>
+
+  <!-- ============================================================ -->
+  <section class="theme-section" id="energy">
+    <h2>The energy cycle in small autonomous systems</h2>
+    <p class="theme-intro">Harvesting, storage, and release are usually designed separately, and the conversions between them are where the energy goes. We map the whole cycle, with exergy-based efficiencies and scale-dependent constraints, and look for pathways that skip a conversion altogether.</p>
+
+    <article class="topic">
+      <div class="topic-text">
+        <h3>A soft, deployable wave energy harvester</h3>
+        <p>Existing wave energy converters are rigid, expensive to install, and viable mostly at utility scale. To recharge a soft robot at sea we needed something that ships flat and extends in place. The result is a soft pump based on the Kresling origami pattern, printed in a dual-cure elastomer that is reshaped after UV curing, and tuned by finite-element optimisation of polygon number, twist angle, wall thickness, and modulus for the highest pressure capacity and volume ratio.</p>
+        <p>A buoy drives the pump against a heave plate. Instead of ballast, the plate uses kirigami flaps that close when it is pulled upward and open when it sinks back, so it holds position through directional drag rather than mass. A nonlinear model of buoy, pump, and plate reproduces the wave-tank measurements and predicts power and efficiency across wave heights and periods. The system has been tested in the Pacific off Scripps Pier and in the Mediterranean off Genova, and the actuator came through a month of continuous submersion with little change in its force–extension response.</p>
+        <p class="facts-title">Results so far</p>
+        <ul class="facts">
+          <li><b>310 mW peak, 52 mW average</b> electrical power in the wave tank (16 cm waves, 3 s period)</li>
+          <li><b>430 mW peak, 72 mW average</b> at sea off Genova in roughly 70 cm waves; 140 mW peak and 22 mW average in 5–10 cm waves off Scripps Pier</li>
+          <li><b>10:1 directional drag</b> from the kirigami heave plate (drag coefficient 1.81 up, 0.14 down), with no added ballast</li>
+          <li>Up to <b>65 % mechanical efficiency</b> in the model; a ten-actuator array raised average power by 46 % under the same waves</li>
+          <li>Top ten in the U.S. Department of Energy's InDEEP prize (2024); provisional patent; <a href="publications.html#device-2026">published in <i>Device</i> (2026)</a></li>
+        </ul>
+      </div>
+      <div class="topic-media">
+        <div class="media-grid">
+          <figure class="span">
+            <img src="img/kresling-tube.png" alt="Rendering of a Kresling origami tube, flat when folded and tall when extended">
+            <figcaption>The Kresling pump, folded and extended. It ships flat and extends in place.</figcaption>
+          </figure>
+          <figure>
+            <img src="img/heave-plate.jpg" alt="A hexagonal transparent heave plate with laser-cut kirigami flaps on a laboratory table">
+            <figcaption>The kirigami heave plate before deployment.</figcaption>
+          </figure>
+          <figure>
+            <img src="img/heave-plate-tank.jpg" alt="The heave plate submerged in a test tank during a drag measurement">
+            <figcaption>Drag measurements in the tank: the flaps cut the downward drag coefficient by 90 %.</figcaption>
+          </figure>
+        </div>
+      </div>
+
+      <div class="sequence">
+        <h4>From idea to deployment</h4>
+        <p class="sequence-lead">Every project in the lab runs the same course: a reduced-order model first, then a controlled experiment, then the real environment. Here is the harvester at all three stages.</p>
+        <ol class="pipeline">
+
+          <li class="stage">
+            <span class="stage-num" aria-hidden="true">1</span>
+            <div class="stage-text">
+              <h5>Model</h5>
+              <p>A nonlinear model of buoy, tether, pump, and heave plate. Wave height and period go in; pump stroke, flow rate, and power come out, drawn here as the run unfolds. The model predicts power and efficiency across wave heights and periods, and sets the actuator stiffness and plate mass needed to match a site's waves.</p>
+              <p><a class="watch-full" href="video/wec-model-full.mp4" data-full="video/wec-model-full.mp4">Open in full view (0:18)</a></p>
+            </div>
+            <div class="stage-media">
+              <video autoplay muted loop playsinline poster="img/wec-model-poster.jpg" width="1280" height="1058" data-full="video/wec-model-full.mp4" aria-label="Animation of the harvester model: a wave surface lifts a buoy, which pulls a soft pump anchored to a heave plate below, while traces of buoy position and pump stroke are drawn over time">
+                <source src="video/wec-model.mp4" type="video/mp4">
+              </video>
+            </div>
+          </li>
+
+          <li class="stage">
+            <span class="stage-num" aria-hidden="true">2</span>
+            <div class="stage-text">
+              <h5>Wave tank</h5>
+              <p>17 cm waves with a 1 s period in Cornell's DeFrees wave tank. The buoy, the top of the pump, and the heave plate are tracked frame by frame, and the turbine's power is logged alongside, so stroke and power can be compared with the model wave by wave.</p>
+              <p><a class="watch-full" href="video/wec-tank-full.mp4" data-full="video/wec-tank-full.mp4">Watch the full run (0:29)</a></p>
+            </div>
+            <div class="stage-media">
+              <video autoplay muted loop playsinline poster="img/wec-tank-poster.jpg" width="1280" height="758" data-full="video/wec-tank-full.mp4" aria-label="Wave tank experiment with live plots: a buoy rides 17 cm waves in the upper window while the origami pump and heave plate work below; traces of position and turbine power run alongside">
+                <source src="video/wec-tank.mp4" type="video/mp4">
+              </video>
+            </div>
+          </li>
+
+          <li class="stage">
+            <span class="stage-num" aria-hidden="true">3</span>
+            <div class="stage-text">
+              <h5>Open ocean</h5>
+              <p>A diver's view of the heave plate, pump, and turbine at work off Scripps Pier, San Diego, about 6 m down. In 5–10 cm waves the system delivered 22 mW on average and 140 mW at peak; in the heavier seas off Genova, 72 mW and 430 mW.</p>
+              <p><a class="watch-full" href="video/wec-ocean-full.mp4" data-full="video/wec-ocean-full.mp4">Watch the full deployment, surface to sea floor (0:38)</a></p>
+            </div>
+            <div class="stage-media">
+              <video autoplay muted loop playsinline poster="img/wec-ocean-poster.jpg" width="1280" height="720" data-full="video/wec-ocean-full.mp4" aria-label="Underwater view of the harvester off Scripps Pier: a diver approaches the kirigami heave plate with the origami pump and turbine mounted on it">
+                <source src="video/wec-ocean.mp4" type="video/mp4">
+              </video>
+            </div>
+          </li>
+
+        </ol>
+      </div>
+    </article>
+
+    <article class="topic flip">
+      <div class="topic-text">
+        <h3>Embodied energy and the cost of conversion</h3>
+        <p>Our first wave-powered robotic fish converted wave motion to flow, flow to electricity in a turbine, electricity to charge in a battery, and charge back to hydraulic pressure for the tail. More than 98 % of the energy was lost along the way. Routing the pump's flow straight to the actuators raised the net efficiency above 50 %, a twenty-fold gain, and forced the design decision described above: swim at the wave's own frequency.</p>
+        <p>That lesson sets the agenda for the energy-cycle work. We are building thermodynamic cycle models with exergy accounting, using nondimensional groups such as the Damköhler number to link energy transfer rates to platform size and environment, and developing a gram-scale chemical energy source, butane and oxygen at first, with peroxide-based oxidants as a route around high-pressure storage, for an untethered platform under 10 grams.</p>
+      </div>
+      <div class="topic-media">
+        <figure>
+          <img src="img/harvester-render.png" alt="Rendering of the wave energy harvester underwater: a buoy at the surface, an origami pump, a hexagonal heave plate, and a soft robotic fish attached beside it">
+          <figcaption>The harvester as a docking and recharge station for a soft swimmer.</figcaption>
+        </figure>
+      </div>
+    </article>
+  </section>
+
+  <!-- ============================================================ -->
+  <section class="theme-section" id="modular">
+    <h2>Modular energy-propulsion cells</h2>
+    <p class="theme-intro">Muscle fibres, cilia, and insect wings all get their performance from many small units acting together. We want machines assembled the same way: from a self-contained cell that stores energy and produces thrust, repeated into lattices.</p>
+
+    <article class="topic">
+      <div class="topic-text">
+        <h3>From a unit cell to a constitutive law</h3>
+        <p>A cell is a combustion chamber with its own fuel path and ignition, and a lattice is a pattern of cells whose topology sets the behaviour: series arrangements add displacement, parallel arrangements add force, and coupled arrangements let one cell trigger its neighbours. Reducing each cell to a stimulus–response law makes the lattice tractable as a continuum, so ignition waves, spatiotemporal patterns, and swarm-like collective motion can be analysed first and programmed second.</p>
+        <p>This objective builds directly on the other two, and is where they meet: the propulsion mechanism and its energy supply become the same component.</p>
+      </div>
+      <div class="topic-media">
+        <div class="media-grid">
+          <figure class="on-dark span">
+            <img src="img/lattice-glow.jpg" alt="A rectangular lattice of small combustion cells, each glowing, photographed in the dark">
+            <figcaption>An early lattice of printed cells under ignition.</figcaption>
+          </figure>
+          <figure class="span">
+            <img src="img/micro-array-5mm.jpg" alt="Close-up of a translucent printed sheet with an array of millimetre-scale combustion chambers, with a 5 mm scale">
+            <figcaption>Millimetre-scale chambers printed as one sheet.</figcaption>
+          </figure>
+        </div>
+      </div>
+    </article>
+  </section>
+
+  <!-- ============================================================ -->
+  <section class="theme-section" id="methods">
+    <h2>Methods and facilities</h2>
+    <p class="theme-intro">The lab is being built around four connected spaces: fabrication, medium-specific testing, a dedicated combustion room, and a shared workspace for design and analysis.</p>
+    <dl class="methods">
+      <div>
+        <dt>Reduced-order modelling</dt>
+        <dd>Integral and lumped-capacitance formulations, fluid–structure interaction, nondimensional analysis, and thermodynamic cycle models, solved in Mathematica and Python.</dd>
+      </div>
+      <div>
+        <dt>Numerical simulation</dt>
+        <dd>Finite-element analysis in Abaqus for buckling and large deformation, OpenFOAM for reactive and external flow, and Mathematica's SystemModeler and multibody tools for whole-cycle simulation.</dd>
+      </div>
+      <div>
+        <dt>Fabrication</dt>
+        <dd>High-resolution 3D printing in durable elastomers with thermal and UV post-curing, mould casting of hyperelastic membranes, and laser-cut kirigami structures.</dd>
+      </div>
+      <div>
+        <dt>Testing</dt>
+        <dd>A 1 × 1 × 2 m water tank, a 0.5 × 0.5 × 2 m soil bed, high-speed imaging above 10,000 frames per second, and high-fidelity data acquisition and pressure control.</dd>
+      </div>
+      <div>
+        <dt>Combustion room</dt>
+        <dd>A safety-compliant room with methane and oxygen supply, mass-flow controllers, high-voltage ignition electronics, and ventilation with gas detection.</dd>
+      </div>
+    </dl>
+  </section>
+
+</div>
+
+<!-- Full-length clips open here (see js/site.js). Without JavaScript the links open the video file directly. -->
+<dialog class="lightbox" id="lightbox" aria-label="Video">
+  <button class="lightbox-close" type="button" aria-label="Close">×</button>
+  <video controls playsinline preload="none"></video>
+</dialog>
+</main>
+<footer class="site-footer">
+  <div class="wrap">
+    <div>
+      <span class="brand-mark">E2M</span>
+      <p>Energy-to-Motion Lab<br>Faculty of Mechanical Engineering<br>Technion – Israel Institute of Technology, Haifa, Israel</p>
+    </div>
+    <div>
+      <p>Ofek Peretz, Principal Investigator<br><a href="mailto:ofekperetz@technion.ac.il">ofekperetz@technion.ac.il</a></p>
+    </div>
+    <nav class="footer-nav" aria-label="Footer">
+      <a href="research.html">Research</a>
+      <a href="publications.html">Publications</a>
+      <a href="people.html">People</a>
+      <a href="join.html">Join the lab</a>
+    </nav>
+    <p class="colophon">© 2026 Ofek Peretz, Energy-to-Motion Lab, Technion – Israel Institute of Technology.</p>
+  </div>
+</footer>
+<script src="js/site.js" defer></script>
+</body>
+</html>

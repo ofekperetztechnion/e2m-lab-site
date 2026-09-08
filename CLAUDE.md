@@ -1,0 +1,94 @@
+# E2M Lab website — project notes for Claude Code
+
+Static website for the Energy-to-Motion Lab (E2M), Faculty of Mechanical
+Engineering, Technion. PI: Ofek Peretz. Plain HTML + CSS + one small JS
+file, no build step, no framework. Hosted on GitHub Pages; each push to
+`main` goes live within about a minute. `README.md` has the deployment and
+custom-domain steps and the current TODO list.
+
+## Layout of the folder
+
+- `index.html`, `research.html`, `publications.html`, `people.html`,
+  `join.html`, `404.html` — the pages. The header and footer are repeated
+  verbatim in every file; a change to either must be made in all six.
+- `css/style.css` — all styling. Colour and type tokens live in `:root` at
+  the top. Headings are condensed with `font-stretch` (Archivo variable
+  font, self-hosted in `fonts/`, SIL OFL). Body text is normal width.
+- `js/site.js` — the only script: pauses autoplay loops for visitors with
+  `prefers-reduced-motion`, and opens full-length clips in the
+  `<dialog id="lightbox">` at the bottom of `research.html`.
+- `img/` — photos, figures, video poster frames.
+- `video/` — short muted loops (autoplay) and `*-full.mp4` versions that
+  open on click.
+- `papers/` — one PDF per publication; `papers/README.txt` lists the exact
+  file names the links expect and which two are still missing.
+- `videos/` (plural), `raw/`, `*_raw.mp4`, `e2m-lab-site.zip` — raw source
+  material. `.gitignore` keeps it local; it is never pushed. In `papers/`
+  only `<year>-*.pdf` and `README.txt` are tracked, so a PDF dropped in
+  under its download name stays local until it is renamed.
+- `.gitattributes` — every text file is stored and checked out with LF
+  line endings, whatever the OS.
+
+## Design rules (keep these)
+
+- Quiet, report-like. One accent colour (`--ember`, amber) used for marks,
+  the current-page tab, and the pipeline rail. Deep-water blue-black ink on
+  near-white paper. No gradients, no decorative animation, no emoji.
+- Sentence case everywhere. No all-caps labels, no arrows in link text, no
+  middle-dot separators. Numbered markers only for real sequences (the
+  model → wave tank → ocean pipeline, the "how to apply" steps).
+- British spelling (modelling, centimetres, recognised).
+- Every number on the site traces to a paper or the job talk. The wave
+  energy harvester figures come from Peretz et al., Device 4, 101166 (2026):
+  310 mW peak / 52.3 mW average in the tank; 430 mW peak / 72.1 mW average
+  at Genova; 140 mW peak / 22.4 mW average at Scripps; Cd 1.807 up /
+  0.142 down; up to 65 % modelled mechanical efficiency.
+
+## Recurring tasks
+
+**Add a paper.** Copy an existing `<li class="pub">` block in
+`publications.html` into the right year. Title links to the DOI; the
+`pub-files` row has `PDF` (→ `papers/<year>-<venue>-<short-title>.pdf`)
+and `Publisher` (→ DOI). Use `pub-note` only for awards or press.
+Add the PDF to `papers/` under that name; compress it if it is more than
+a few MB (the Device PDF went from 29 MB to 4.4 MB by re-encoding its
+figure images with PyMuPDF `rewrite_images`).
+
+**Add a video loop.**
+```
+ffmpeg -i raw.mp4 -ss <start> -t <len> -an -vf "fps=30,scale=1280:-2:flags=lanczos" \
+  -c:v libx264 -crf 26 -preset slow -pix_fmt yuv420p -movflags +faststart video/<name>.mp4
+ffmpeg -i video/<name>.mp4 -frames:v 1 -q:v 3 img/<name>-poster.jpg
+```
+Seamless loop from real footage: take the second after the segment as a
+"tail" and crossfade it into the head with `xfade` (see the ocean clip:
+main 30–38 s, tail 38–39 s, 1 s fade). Animations that build up a plot get
+a `tpad=stop_mode=clone:stop_duration=1.5` hold instead. Keep loops around
+1–3 MB. A full-length `*-full.mp4` (1280 or 1920 wide) is optional; wire
+it with `data-full="video/<name>-full.mp4"` on the `<video>` and a
+`<a class="watch-full" href=... data-full=...>` link, and it opens in the
+dialog. Do not crop content out of frames; trimming empty margins is fine.
+
+**Add news.** New `<li>` at the top of the `Recent` list in `index.html`,
+with `<time datetime="YYYY-MM">`.
+
+**Add a person.** Copy the `<article class="person">` block in
+`people.html`; portrait goes in `img/`.
+
+**Check links** before pushing: every `href`/`src`/`poster`/`data-full`
+that is relative must exist; anchors must match an `id`. A quick Python
+script over the HTML files does it.
+
+## Open items
+
+- `papers/`: still missing the Physical Review Applied PDF (2022, "Flows
+  in straws") and the Ichthyology and Herpetology PDF (accepted, not yet
+  published). Either add them or remove those two `PDF` links.
+- `people.html`: portrait photo not yet added (placeholder figure).
+- `join.html`: building and room number in the address; confirm the
+  wording "Funded positions are available".
+- Once the custom domain is live, add absolute `og:image` URLs to each
+  page's `<head>`.
+- Possible next block: a second model → bench → field pipeline for the
+  micro-combustion work (lumped model → single actuator → digging in sand)
+  when those clips are available.

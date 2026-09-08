@@ -1,0 +1,23 @@
+# OS junk
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Raw source material: never published, stays local
+/videos/
+/raw/
+*_raw.mp4
+*-raw.mp4
+*_raw.mov
+*-raw.mov
+/e2m-lab-site.zip
+
+# papers/: only the renamed <year>-<venue>-<short-title>.pdf files and
+# README.txt are tracked. A PDF dropped in under its download name stays
+# local until it is renamed to the name publications.html links to.
+/papers/*
+!/papers/[0-9][0-9][0-9][0-9]-*.pdf
+!/papers/README.txt
+
+# Local tooling
+/.claude/
