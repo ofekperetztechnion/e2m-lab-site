@@ -153,5 +153,5 @@ be larger; they open in the dialog at the bottom of `research.html`.
       taken from the job talk and research statement.
 - [ ] Each page's `<head>` has an `og:image` meta tag, so links preview
       with a picture. It holds the absolute address
-      `https://ofekperetz.github.io/e2m-lab-site/img/og-card.jpg`. Once the
+      `https://ofekperetztechnion.github.io/e2m-lab-site/img/og-card.jpg`. Once the
       domain is live, replace that address in the five pages.

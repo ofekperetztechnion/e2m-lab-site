@@ -114,7 +114,7 @@ status 0 means clean.
 - `join.html`: building and room number in the address; confirm the
   wording "Funded positions are available".
 - Each page's `<head>` carries an `og:image` with the absolute address
-  `https://ofekperetz.github.io/e2m-lab-site/img/og-card.jpg`. Once the
+  `https://ofekperetztechnion.github.io/e2m-lab-site/img/og-card.jpg`. Once the
   custom domain is live, replace that address in the five pages, and
   change the `<base href>` in `404.html` to the new root
   (`https://<domain>/`).
