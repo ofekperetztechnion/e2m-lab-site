@@ -665,6 +665,41 @@ p, li, dd, figcaption { text-wrap: pretty; } /* no single word stranded on a las
 .position li { margin-bottom: 6px; }
 .position p:last-child, .position ul:last-child { margin-bottom: 0; }
 
+/* Possible projects: cards like the home-page themes, two across, with a clip of the model below */
+.projects-lead { font-size: 17.5px; max-width: 62ch; margin-bottom: 32px; }
+.projects {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 36px 40px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.project { border-top: 3px solid var(--ember); padding-top: 16px; }
+.project h3 {
+  font-stretch: 85%;
+  font-weight: 700;
+  font-size: 21px;
+  margin-bottom: 10px;
+}
+.project p { font-size: 16px; color: var(--ink-soft); }
+.model-figure { margin: 40px 0 0; }
+.model-figure video {
+  width: 100%;
+  height: auto;
+  display: block;
+  border: 1px solid var(--line);
+  border-radius: 3px;
+  background: var(--paper-2);
+}
+.model-figure figcaption {
+  font-size: 13.5px;
+  line-height: 1.5;
+  color: var(--ink-soft);
+  max-width: 70ch;
+  margin-top: 8px;
+}
+
 .steps { counter-reset: step; list-style: none; margin: 8px 0 0; padding: 0; }
 .steps li {
   position: relative;
@@ -743,6 +778,7 @@ p, li, dd, figcaption { text-wrap: pretty; } /* no single word stranded on a las
   .person,
   .contact-block { grid-template-columns: 1fr; }
   .themes { grid-template-columns: 1fr; gap: 28px; }
+  .projects { grid-template-columns: 1fr; gap: 28px; }
   .topic { grid-template-columns: 1fr; gap: 24px; }
   .topic.flip .topic-media { order: 0; }
   .stage { grid-template-columns: 24px 1fr; column-gap: 18px; padding-bottom: 36px; }

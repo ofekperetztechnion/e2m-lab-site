@@ -67,6 +67,39 @@
     </article>
   </div>
 
+  <section class="section" id="projects">
+    <div class="section-grid">
+      <h2>Possible projects</h2>
+      <div>
+        <p class="projects-lead">These are projects a new student could take on. They follow the lab's combustion work from a single chamber to arrays of chambers. If your interest lies elsewhere in the lab's research, write anyway.</p>
+        <ul class="projects">
+          <li class="project">
+            <h3>Flame and membrane in a single chamber</h3>
+            <p>In a soft combustion chamber, the membrane can move while the gas is still burning. Our estimates put the time the flame takes to cross the chamber close to the time the membrane takes to inflate. You would record the flame, the pressure, and the membrane motion in the same burn with high-speed cameras, and build a reduced-order model in which the flame and the membrane act on each other.</p>
+          </li>
+          <li class="project">
+            <h3>Ignition between two connected chambers</h3>
+            <p>A burn in one chamber can ignite its neighbour through the passage that joins them. The flame can cross the passage, or it can go out there and leave a jet of hot products to ignite the next charge. You would determine when each mechanism acts and when ignition fails, and how a soft passage that deforms during the burn shifts the ignition threshold and the delay. The work uses transparent chamber pairs and a model of the flow through the passage.</p>
+          </li>
+          <li class="project">
+            <h3>Ignition waves in arrays of chambers</h3>
+            <p>An array of connected chambers can be viewed as an excitable medium. Each chamber ignites when a burn reaches it from a neighbour, burns once, and must refill and cool before it can fire again. You would build chains, rings, and branched arrays, and measure how fast a wave of ignition travels and where it fails. A wave that passes from chamber to chamber by itself could reduce the number of ignition circuits a large array needs.</p>
+          </li>
+          <li class="project">
+            <h3>A lattice model of the array</h3>
+            <p>A first model of the array already runs in a web browser. Each chamber refills, fires, and vents, and each passage passes the flame on with a delay and a probability set by its width relative to the quenching distance, the narrowest gap a flame can cross. The model produces travelling waves, blocked waves, waves that circulate on a ring, and spirals on a grid. You would replace its assumed rules with the measured single-chamber and two-chamber laws, and test its predictions against the experiments.</p>
+          </li>
+        </ul>
+        <figure class="model-figure">
+          <video data-loop muted loop playsinline preload="none" poster="img/lattice-swimmer-poster.jpg" width="1280" height="560" aria-label="Animation from the lattice model: a swimming body made of two rows of chambers along a flexible spine, with chambers turning amber as they fire and a bend travelling from head to tail">
+            <source src="video/lattice-swimmer.mp4" type="video/mp4">
+          </video>
+          <figcaption>Output of the lattice model. Two rows of chambers on either side of a flexible spine fire in turn, so a bend travels from head to tail. A single ignition sustains the cycle, and a simple model of the water turns the bending into swimming. Amber marks a chamber just after it fires.</figcaption>
+        </figure>
+      </div>
+    </div>
+  </section>
+
   <section class="section">
     <div class="section-grid">
       <h2>How to apply</h2>

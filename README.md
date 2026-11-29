@@ -12,12 +12,12 @@ Anything you can open in a text editor you can edit.
 | `research.html` | Research themes, results, methods and facilities |
 | `publications.html` | Papers, work in preparation, patents |
 | `people.html` | PI bio and (future) team |
-| `join.html` | Open positions, how to apply, contact |
+| `join.html` | Open positions, possible projects, how to apply, contact |
 | `404.html` | Shown by GitHub Pages for missing addresses |
 | `css/style.css` | All styling. Colours and type are tokens in the `:root` block at the top. |
 | `fonts/` | Archivo variable font (SIL Open Font License, see `fonts/OFL.txt`), self-hosted so the site makes no third-party requests |
 | `img/` | Photos and figures. Most were extracted from the job-talk slides; replace with originals where you have them. |
-| `video/` | Short muted clips that loop in place of stills: the hero (array ignition), the swimmer seen from above, and the harvester triptych (model, wave tank, ocean), plus the `*-full.mp4` versions that open in the dialog on click |
+| `video/` | Short muted clips that loop in place of stills: the hero (array ignition), the swimmer seen from above, the harvester triptych (model, wave tank, ocean), and the lattice-model swimmer on the Join page, plus the `*-full.mp4` versions that open in the dialog on click |
 | `js/site.js` | The only script. It plays each clip below the first screen only while it is near the screen, keeps clips paused for visitors who prefer reduced motion, marks the section being read in the research page's theme links, and opens the full-length clips in the dialog at the bottom of `research.html` |
 | `papers/` | PDFs of the papers, one per publication (see `papers/README.txt` for the expected file names) |
 | `favicon.svg`, `favicon-32.png`, `apple-touch-icon.png` | Browser-tab icon, its raster copy, and the iOS home-screen icon |
@@ -85,6 +85,8 @@ on your own domain.
   "Publisher", and the PDF file name (then put the PDF in `papers/`). Add a `<p class="pub-note">` line
   only for awards or press.
 - **News**: in `index.html`, add an `<li>` at the top of the `Recent` list.
+- **New possible project**: in `join.html`, copy a `<li class="project">`
+  block in the "Possible projects" section and edit its title and paragraph.
 - **New lab member**: in `people.html`, copy the `<article class="person">`
   block. Put the portrait in `img/` and reference it with an `<img>` tag as
   shown in the comment inside the block.

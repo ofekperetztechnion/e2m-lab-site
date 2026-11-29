@@ -94,6 +94,20 @@ with `<time datetime="YYYY-MM">`.
 **Add a person.** Copy the `<article class="person">` block in
 `people.html`; portrait goes in `img/`.
 
+**Add a possible project.** Copy a `<li class="project">` block in the
+`Possible projects` section of `join.html`. Each entry is a title and one
+paragraph that states the question and what the student would do. The
+four entries there now come from the ISF proposal 1947/27 (its three
+objectives) and from the lattice model in
+`Grants/ISF/Simulation/background`. The proposal is unpublished, so the
+entries carry its concepts and none of its numbers. The clip under the
+cards, `video/lattice-swimmer.mp4`, is the model's "Eel" preset, which
+Ofek asked for on 2026-11-29 in place of a ring clip. It was exported
+frame by frame from the model page with the live loop paused, after
+2 s of model time. Two gait cycles of 820 model steps each fill 164
+frames, and a 0.2 s fade hides the drift of the background dots at the
+seam. The frame is trimmed from 768 to 560 px high (empty water only).
+
 **Check links** before pushing: `python tools/check_links.py` (from the
 folder root). Every relative `href`/`src`/`poster`/`data-full` and CSS
 `url()` must exist with the exact letter case (GitHub Pages is
@@ -124,6 +138,9 @@ status 0 means clean.
   were replaced on 2026-11-29 (`combustion-principle.png` and
   `harvester-render.png` by WebP copies, `swimmer-top.jpg` by the swimmer
   loop). Keep or delete.
+- The interactive lattice model is not on the site, only a clip of it.
+  Its repository, `ofekperetztechnion/actuator-simulations`, is private.
+  Ask Ofek before publishing the model page or its code.
 - Possible next block: a second model → bench → field pipeline for the
   micro-combustion work (lumped model → single actuator → digging in sand)
   when those clips are available.
