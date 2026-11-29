@@ -15,7 +15,7 @@ Anything you can open in a text editor you can edit.
 | `join.html` | Open positions, possible projects, how to apply, contact |
 | `404.html` | Shown by GitHub Pages for missing addresses |
 | `css/style.css` | All styling. Colours and type are tokens in the `:root` block at the top. |
-| `fonts/` | Archivo variable font (SIL Open Font License, see `fonts/OFL.txt`), self-hosted so the site makes no third-party requests |
+| `fonts/` | Archivo variable font (SIL Open Font License, see `fonts/OFL.txt`), self-hosted, so the only third-party request the site makes is the visitor counter |
 | `img/` | Photos and figures. Most were extracted from the job-talk slides; replace with originals where you have them. |
 | `video/` | Short muted clips that loop in place of stills: the hero (array ignition), the swimmer seen from above, the harvester triptych (model, wave tank, ocean), and the lattice-model swimmer on the Join page, plus the `*-full.mp4` versions that open in the dialog on click |
 | `js/site.js` | The only script. It plays each clip below the first screen only while it is near the screen, keeps clips paused for visitors who prefer reduced motion, marks the section being read in the research page's theme links, and opens the full-length clips in the dialog at the bottom of `research.html` |
@@ -92,6 +92,9 @@ on your own domain.
   shown in the comment inside the block.
 - **Header and footer** are repeated in every HTML file. If you change a
   menu item, change it in all six files (search and replace works well).
+- **Visitor statistics** are at <https://e2mlab.goatcounter.com>
+  (GoatCounter, no cookies). The counter is one `<script>` line at the
+  end of each page. To stop counting, delete that line from all six files.
 - **Colours and fonts** live in the `:root` block at the top of
   `css/style.css`. Headings are condensed with `font-stretch`; body text is
   normal width.

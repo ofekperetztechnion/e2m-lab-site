@@ -11,6 +11,11 @@ custom-domain steps and the current TODO list.
 - `index.html`, `research.html`, `publications.html`, `people.html`,
   `join.html`, `404.html` — the pages. The header and footer are repeated
   verbatim in every file; a change to either must be made in all six.
+  The same holds for the visitor-counter line at the end of each `<body>`
+  (GoatCounter, account `e2mlab`, statistics at
+  `https://e2mlab.goatcounter.com`). It counts page views, sets no
+  cookies, and is the site's only third-party request. Ofek asked for it
+  on 2026-11-29.
   `404.html` additionally carries a `<base href>` pointing at the site
   root, because GitHub Pages serves it at whatever address was requested
   and its relative paths would break one folder down. Its skip link
