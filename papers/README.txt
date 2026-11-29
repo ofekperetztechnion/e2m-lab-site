@@ -11,8 +11,10 @@ In place:
   2020-pnas-multistable-membrane.pdf
   2019-jfs-aeroelastic-kapitza-pendulum.pdf
 
-Still needed (drop them in with these names):
+Still needed (drop it in with this name):
   2022-physical-review-applied-flows-in-straws.pdf
+  Its "PDF" link is out of publications.html until the file is here.
+  A comment at that entry holds the line to put back.
 
-If a PDF is not going to be added, remove its "PDF" link from
+If a PDF is not going to be added, keep its "PDF" link out of
 publications.html so visitors do not hit a dead link.

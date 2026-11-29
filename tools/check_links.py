@@ -9,7 +9,7 @@ Checks, in every *.html at the folder root and in css/style.css:
     is case-sensitive, Windows is not);
   - every #anchor matches an id in the target page;
   - every url() in the CSS resolves.
-The two PDFs listed in KNOWN_MISSING are reported as warnings, not errors.
+Files listed in KNOWN_MISSING are reported as warnings, not errors.
 
 Exit status: 0 clean (warnings allowed), 1 broken links found.
 """
@@ -20,9 +20,7 @@ from html.parser import HTMLParser
 from urllib.parse import unquote, urlsplit
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-KNOWN_MISSING = {
-    "papers/2022-physical-review-applied-flows-in-straws.pdf",
-}
+KNOWN_MISSING = set()  # e.g. {"papers/2022-physical-review-applied-flows-in-straws.pdf"}
 URL_ATTRS = ("href", "src", "poster", "data-full")
 SKIP_SCHEMES = ("http:", "https:", "mailto:", "tel:", "javascript:", "data:", "//")
 

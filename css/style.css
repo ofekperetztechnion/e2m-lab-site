@@ -75,6 +75,7 @@ a:hover { color: var(--ink); }
 h1, h2, h3, h4 { margin: 0; line-height: 1.15; }
 p { margin: 0 0 1em; }
 p:last-child { margin-bottom: 0; }
+p, li, dd, figcaption { text-wrap: pretty; } /* no single word stranded on a last line */
 
 .wrap {
   max-width: var(--max);
@@ -322,11 +323,25 @@ p:last-child { margin-bottom: 0; }
   margin-bottom: 8px;
   font-size: 15.5px;
 }
-.subnav a { text-decoration: none; font-weight: 500; }
-.subnav a:hover { text-decoration: underline; }
+.subnav a {
+  text-decoration: none;
+  font-weight: 500;
+  padding-bottom: 3px;
+  border-bottom: 2px solid transparent;
+}
+.subnav a:hover { border-bottom-color: var(--line); }
+/* js/site.js marks the link of the section being read */
+.subnav a[aria-current] { color: var(--ink); border-bottom-color: var(--ember); }
+/* On wide screens the theme links stay in reach down the whole page */
+@media (min-width: 901px) {
+  .subnav { position: sticky; top: -1px; z-index: 5; background: var(--paper); } /* -1px tucks the top rule away once stuck */
+}
 
 /* Research: a theme is a section; inside it, topics alternate text/media */
 .theme-section { padding: 56px 0 24px; scroll-margin-top: 24px; }
+@media (min-width: 901px) {
+  .theme-section { scroll-margin-top: 66px; } /* the height of the sticky theme links, so a section's rule meets them */
+}
 .theme-section + .theme-section { border-top: 1px solid var(--line); }
 .theme-section > h2 {
   font-stretch: 72%;
@@ -359,7 +374,8 @@ p:last-child { margin-bottom: 0; }
 }
 .topic p { font-size: 16.5px; }
 .topic-media figure { margin: 0; }
-.topic-media img { width: 100%; border-radius: 3px; }
+.topic-media img,
+.topic-media video { width: 100%; height: auto; display: block; border-radius: 3px; }
 .topic-media figcaption {
   font-size: 13.5px;
   line-height: 1.5;
@@ -565,7 +581,18 @@ p:last-child { margin-bottom: 0; }
 .pub-files { font-size: 14.5px; margin-top: 8px; display: flex; gap: 18px; }
 .pub-files a { font-weight: 500; text-decoration: none; border-bottom: 1px solid var(--line); }
 .pub-files a:hover { border-bottom-color: var(--ink); }
-.pub { scroll-margin-top: 24px; }
+.pub { scroll-margin-top: 24px; position: relative; }
+/* A paper reached through a link from another page (publications.html#device-2026) gets a mark */
+.pub:target::before {
+  content: "";
+  position: absolute;
+  left: -16px;
+  top: 2px;
+  bottom: 22px;
+  width: 3px;
+  background: var(--ember);
+}
+.pub + .pub:target::before { top: 24px; }
 .pub-note {
   margin-top: 10px;
   padding-left: 12px;
@@ -627,7 +654,7 @@ p:last-child { margin-bottom: 0; }
   padding: 34px 0;
   border-top: 1px solid var(--line);
 }
-.position h3 {
+.position h2 {
   font-stretch: 80%;
   font-weight: 700;
   font-size: 26px;
@@ -662,6 +689,7 @@ p:last-child { margin-bottom: 0; }
   align-items: center;
   justify-content: center;
 }
+.steps-note { margin-top: 18px; }
 
 .contact-block {
   display: grid;
@@ -743,3 +771,16 @@ p:last-child { margin-bottom: 0; }
 
 /* Captions on a dark figure background need light text */
 .on-dark figcaption { color: #c9d3d8; }
+
+/* ---------- Print ---------- */
+@media print {
+  .skip-link, .site-nav, .subnav, .actions, .pub-links, .callout .btn, .footer-nav, .lightbox { display: none; }
+  body { font-size: 11pt; background: #fff; }
+  a { color: inherit; }
+  .hero, .section, .theme-section { padding-top: 24pt; padding-bottom: 12pt; }
+  .pub, .topic-media figure, .stage, .position, .person, .methods div { break-inside: avoid; }
+  h1, h2, h3, h4, h5 { break-after: avoid; }
+  .site-footer { margin-top: 24pt; background: none; color: var(--ink); border-top: 1px solid var(--line); }
+  .site-footer a, .site-footer .brand-mark { color: var(--ink); }
+  .colophon { color: var(--ink-soft); border-top-color: var(--line); }
+}

@@ -17,12 +17,14 @@ Anything you can open in a text editor you can edit.
 | `css/style.css` | All styling. Colours and type are tokens in the `:root` block at the top. |
 | `fonts/` | Archivo variable font (SIL Open Font License, see `fonts/OFL.txt`), self-hosted so the site makes no third-party requests |
 | `img/` | Photos and figures. Most were extracted from the job-talk slides; replace with originals where you have them. |
-| `video/` | Short muted clips that loop in place of stills: the hero (array ignition) and the harvester triptych (model, wave tank, ocean), plus the `*-full.mp4` versions that open in the dialog on click |
-| `js/site.js` | The only script: keeps clips paused for visitors who prefer reduced motion, and opens the full-length clips in the dialog at the bottom of `research.html` |
+| `video/` | Short muted clips that loop in place of stills: the hero (array ignition), the swimmer seen from above, and the harvester triptych (model, wave tank, ocean), plus the `*-full.mp4` versions that open in the dialog on click |
+| `js/site.js` | The only script. It plays each clip below the first screen only while it is near the screen, keeps clips paused for visitors who prefer reduced motion, marks the section being read in the research page's theme links, and opens the full-length clips in the dialog at the bottom of `research.html` |
 | `papers/` | PDFs of the papers, one per publication (see `papers/README.txt` for the expected file names) |
-| `favicon.svg` | Browser-tab icon |
+| `favicon.svg`, `favicon-32.png`, `apple-touch-icon.png` | Browser-tab icon, its raster copy, and the iOS home-screen icon |
+| `img/og-card.jpg` | The picture that appears when the site's link is shared (WhatsApp, Slack, LinkedIn) |
 | `.nojekyll` | Tells GitHub Pages to serve the files exactly as they are |
 | `tools/check_links.py` | Link checker to run before every push (see "Editing the site") |
+| `tools/make_card.py` | Redraws `img/og-card.jpg` and the two icon PNGs (needs Pillow) |
 
 ## Preview locally
 
@@ -117,6 +119,11 @@ Then drop this where an `<img>` would go:
 </video>
 ```
 
+That form, with `autoplay`, is for a clip on the first screen. Anywhere
+further down, write `data-loop` in place of `autoplay` and add
+`preload="none"`. The clip then downloads only when the visitor scrolls
+near it, and pauses again once it is off screen.
+
 The WebM is optional (it is usually smaller); to make one:
 `ffmpeg -i video/clip.mp4 -an -c:v libvpx-vp9 -crf 33 -b:v 0 video/clip.webm`
 
@@ -130,10 +137,11 @@ be larger; they open in the dialog at the bottom of `research.html`.
 - [ ] If a higher-resolution export of the array-ignition clip exists, swap it
       in for `video/array-ignition.mp4` (the current one is 512 × 256 px).
 - [ ] One PDF is still missing from `papers/`: the *Physical Review Applied*
-      paper. Add it with the file name listed in `papers/README.txt`, or
-      remove its "PDF" link from `publications.html`. For papers that are
-      not open access, the accepted-manuscript version is the one publishers
-      generally allow on a lab site.
+      paper. Its "PDF" link is out of `publications.html` until the file
+      arrives. Add the PDF with the file name listed in `papers/README.txt`
+      and put the link back (a comment at that entry holds the line). For
+      papers that are not open access, the accepted-manuscript version is
+      the one publishers generally allow on a lab site.
 - [ ] Add a portrait: save it as `img/ofek-peretz.jpg` and swap it into
       `people.html` (see the comment in the file).
 - [ ] Add the building and room number to the address in `join.html`.
@@ -143,5 +151,7 @@ be larger; they open in the dialog at the bottom of `research.html`.
       them; most are 500–1000 px wide.
 - [ ] Read the numbers in `research.html` against the papers. They were
       taken from the job talk and research statement.
-- [ ] Once the domain is live, add an `og:image` meta tag with an absolute
-      URL to each page's `<head>` so links preview with a picture.
+- [ ] Each page's `<head>` has an `og:image` meta tag, so links preview
+      with a picture. It holds the absolute address
+      `https://ofekperetz.github.io/e2m-lab-site/img/og-card.jpg`. Once the
+      domain is live, replace that address in the five pages.
